@@ -2,7 +2,7 @@
 import type { School, SchoolBase, SchoolExtra } from "../types/school";
 
 // The school this website belongs to; SITE_ID is also its GitHub repo and domain name.
-export const SITE_ID = "cmsoefuljhinjhari";
+export const SITE_ID = "cmsoefuljhinjhri";
 export const SITE_UDISE = "20100805001";
 
 export const SCHOOL_LIST: SchoolBase[] = [

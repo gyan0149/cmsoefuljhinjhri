@@ -27,7 +27,7 @@ npm run build    # type-check + production build
 
 Every push to `main` deploys to GitHub Pages (`.github/workflows/deploy.yml`).
 Without a custom domain the site is served at `https://<user>.github.io/<repo>/`.
-Once `public/CNAME` holds the domain (`cmsoefuljhinjhari.in`), the site is built for the domain root.
+Once `public/CNAME` holds the domain (`cmsoefuljhinjhri.in`), the site is built for the domain root.
 
 ## Staff login
 
