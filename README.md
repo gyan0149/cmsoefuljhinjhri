@@ -1,6 +1,6 @@
-# CM SoE UPG High School Fuljhinjhari – website
+# CM SoE HS Fuljhinjhri – website
 
-Website of CM School of Excellence, Fuljhinjhari (Block Pakuria, District Pakur, Jharkhand), U-DISE 20100805001.
+Website of CM School of Excellence, Fuljhinjhri (Block Pakuria, District Pakur, Jharkhand), U-DISE 20100805001.
 
 Built with React + TypeScript + Vite + Tailwind, deployed to GitHub Pages.
 

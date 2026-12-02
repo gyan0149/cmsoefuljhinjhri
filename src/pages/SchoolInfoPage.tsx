@@ -1,6 +1,7 @@
 import { LocationSection } from "../components/LocationSection";
 import { SchoolPageHeader } from "../components/SchoolPageHeader";
 import { DistanceList, SchoolPhotoFigure } from "../components/SchoolStory";
+import { EnrolmentTable } from "../components/SchoolFacts";
 import { ComingSoonNote, InfoGrid, PageBody, Section } from "../components/ui";
 import { STREAMS, welfareSchemes } from "../data/common";
 import { classesLabel, principalLabel, schoolAddress } from "../data/schools";
@@ -8,6 +9,7 @@ import { useSchool } from "../schoolContext";
 
 export function SchoolInfoPage() {
   const school = useSchool();
+  const facilities = Object.values(school.infrastructure ?? {}).flatMap((x) => (x?.text ? [x.text] : []));
   return (
     <>
       <SchoolPageHeader title="School Information" subtitle="School profile" />
@@ -22,6 +24,10 @@ export function SchoolInfoPage() {
               { label: "Classes", value: classesLabel(school) },
               { label: "Principal / HM", value: principalLabel(school) },
               ...(school.established ? [{ label: "Established", value: school.established }] : []),
+              ...(school.upgraded ? [{ label: "Upgraded", value: school.upgraded }] : []),
+              ...(school.enrolment?.length ? [{ label: "Total students", value: school.enrolment.reduce((n, r) => n + r.boys + r.girls, 0) }] : []),
+              ...(school.email ? [{ label: "Email", value: school.email }] : []),
+              ...(school.timings?.length ? [{ label: "School timings", value: school.timings.join(" · ") }] : []),
               ...(school.totalTeachers ? [{ label: "Total teachers", value: school.totalTeachers }] : []),
               ...(school.story ? school.story.history.slice(1).map((m) => ({ label: m.year, value: m.text })) : []),
             ]}
@@ -54,7 +60,11 @@ export function SchoolInfoPage() {
             )}
           </Section>
           <Section title="Student & Faculty Information">
-            <ComingSoonNote text="Class-wise student strength and teacher details will be added here." />
+            {school.enrolment?.length ? (
+              <EnrolmentTable />
+            ) : (
+              <ComingSoonNote text="Class-wise student strength and teacher details will be added here." />
+            )}
           </Section>
         </div>
 
@@ -66,7 +76,15 @@ export function SchoolInfoPage() {
         )}
 
         <Section title="Facilities">
-          <ComingSoonNote text="Details of classrooms, labs, library, drinking water, toilets and other facilities will be added here." />
+          {facilities.length ? (
+            <ul className="list-disc space-y-1.5 pl-5 text-slate-700 marker:text-accent-500">
+              {facilities.map((f) => (
+                <li key={f}>{f}</li>
+              ))}
+            </ul>
+          ) : (
+            <ComingSoonNote text="Details of classrooms, labs, library, drinking water, toilets and other facilities will be added here." />
+          )}
         </Section>
 
         <Section title="Student Welfare Schemes (Government of Jharkhand)">

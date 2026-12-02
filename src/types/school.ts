@@ -26,6 +26,12 @@ export interface Landmark {
 // Optional details known only for some schools.
 export interface SchoolExtra {
   established?: number;
+  upgraded?: number;
+  // School timings, for example "April to July: 7 AM to 1 PM".
+  timings?: string[];
+  // Class-wise students; class 0 is Balvatika.
+  enrolment?: ClassEnrolment[];
+  boardResults?: BoardResult[];
   totalTeachers?: number;
   pinCode?: string;
   village?: string;
@@ -52,6 +58,19 @@ export interface SchoolExtra {
   infrastructure?: Partial<Record<InfraKey, InfraItem>>;
   // Answers for the CBSE mandatory disclosure table, keyed by question id (see MandatoryDisclosurePage).
   disclosure?: Record<string, string>;
+}
+
+export interface ClassEnrolment {
+  cls: number;
+  boys: number;
+  girls: number;
+}
+
+export interface BoardResult {
+  cls: "10" | "12";
+  year: string;
+  registered: number;
+  passed: number;
 }
 
 export interface CommitteeMember {

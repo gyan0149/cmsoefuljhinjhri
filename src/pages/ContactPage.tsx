@@ -25,6 +25,10 @@ export function ContactPage() {
                   </a>
                 ),
               },
+              ...(school.email
+                ? [{ label: "Email", value: <a href={`mailto:${school.email}`} className="break-all text-brand-600 hover:underline">{school.email}</a> }]
+                : []),
+              ...(school.timings?.length ? [{ label: "School timings", value: school.timings.join(" · ") }] : []),
               { label: "Principal / HM", value: principalLabel(school) },
               { label: "U-DISE code", value: school.udise },
             ]}
