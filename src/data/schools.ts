@@ -10,7 +10,56 @@ export const SCHOOL_LIST: SchoolBase[] = [
 ];
 
 const EXTRAS: Record<string, SchoolExtra> = {
-  "20100805001": { village: "Fuljhinjhari" },
+  "20100805001": {
+    village: "Fuljhinjhari",
+    bannerPhoto: "ful-school-building.jpg",
+    photos: [
+      { src: "ful-school-building.jpg", caption: "Our school building" },
+      { src: "ful-staff-and-students.jpg", caption: "Teachers and students in front of the school" },
+      { src: "ful-independence-day-assembly.jpg", caption: "Independence Day assembly", activity: true },
+      { src: "ful-tithi-bhojan.jpg", caption: "Tithi Bhojan celebration", activity: true },
+      { src: "ful-teachers-day.jpg", caption: "Students honour their teacher on Teachers' Day", activity: true },
+      { src: "ful-smart-class.jpg", caption: "Learning in the smart class" },
+      { src: "ful-football-team.jpg", caption: "Our school football team", activity: true },
+      { src: "ful-cycle-rally.jpg", caption: "Students on the cycle rally", activity: true },
+      { src: "ful-yoga.jpg", caption: "Yoga session in the school ground", activity: true },
+      { src: "ful-mid-day-meal.jpg", caption: "Mid-day meal (PM POSHAN) for students" },
+      { src: "ful-essay-competition.jpg", caption: "Essay competition against child marriage, 28 Nov 2026", activity: true },
+      { src: "ful-plantation.jpg", caption: "Students plant trees on the campus", activity: true },
+      { src: "ful-flag-march.jpg", caption: "Students with flags at the national festival", activity: true },
+      { src: "ful-smc-meeting.jpg", caption: "School Management Committee meeting with parents" },
+      { src: "ful-b-block.jpg", caption: "Students and teachers at the B-Block" },
+    ],
+    pagePhotos: {
+      principal: "ful-staff-and-students.jpg",
+      about: "ful-school-building.jpg",
+      "vision-mission": "ful-b-block.jpg",
+      teachers: "ful-teachers-day.jpg",
+      "management-committee": "ful-smc-meeting.jpg",
+      "mandatory-disclosure": "ful-school-building.jpg",
+      "school-information": "ful-staff-and-students.jpg",
+      academics: "ful-smart-class.jpg",
+      houses: "ful-independence-day-assembly.jpg",
+      activities: "ful-yoga.jpg",
+      holidays: "ful-flag-march.jpg",
+      fees: "ful-mid-day-meal.jpg",
+      results: "ful-essay-competition.jpg",
+      admissions: "ful-flag-march.jpg",
+      infrastructure: "ful-b-block.jpg",
+      achievements: "ful-football-team.jpg",
+      notices: "ful-independence-day-assembly.jpg",
+      gallery: "ful-tithi-bhojan.jpg",
+      contact: "ful-school-building.jpg",
+      alumni: "ful-staff-and-students.jpg",
+      downloads: "ful-smart-class.jpg",
+      schemes: "ful-cycle-rally.jpg",
+    },
+    infrastructure: {
+      building: { photo: "ful-school-building.jpg" },
+      playground: { photo: "ful-football-team.jpg" },
+      "other-rooms": { photo: "ful-smart-class.jpg" },
+    },
+  },
 };
 
 export const SCHOOLS: School[] = SCHOOL_LIST.map((s) => ({ ...s, ...EXTRAS[s.udise] }));

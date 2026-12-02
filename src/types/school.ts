@@ -13,6 +13,8 @@ export interface SchoolBase {
 export interface SchoolPhoto {
   src: string;
   caption: string;
+  // Shows the photo on the Activities page too.
+  activity?: boolean;
 }
 
 export interface Landmark {
@@ -32,6 +34,8 @@ export interface SchoolExtra {
   // Real photos (file names under public/images/); bannerPhoto replaces the demo gate picture.
   bannerPhoto?: string;
   photos?: SchoolPhoto[];
+  // Header photo for a page, by route name (for example "academics"); other pages take photos in turn.
+  pagePhotos?: Record<string, string>;
   story?: SchoolStory;
   // Content for the JEPC guideline pages; a page shows "Coming soon" while its field is empty.
   email?: string;
