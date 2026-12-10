@@ -12,6 +12,7 @@ export const SCHOOL_LIST: SchoolBase[] = [
 const EXTRAS: Record<string, SchoolExtra> = {
   "20100805001": {
     village: "Fuljhinjhri",
+    villageHi: "फुलझिंझरी",
     pinCode: "816117",
     established: 1950,
     upgraded: 2010,
